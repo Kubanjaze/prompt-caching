@@ -23,6 +23,18 @@ Outputs: cache_results.json, cache_report.txt
 - Minimum cacheable length: 2048 tokens (Haiku)
 - Cached input tokens priced at 10% of standard rate
 
+## Verification Checklist
+- [x] System prompt annotated with `cache_control: {"type": "ephemeral"}`
+- [x] System prompt exceeds 2048 token minimum (2491 tokens)
+- [x] 5 sequential requests sent with same system prompt
+- [x] `usage.cache_creation_input_tokens` and `cache_read_input_tokens` checked per request
+- [ ] Cache hits detected — NOT achieved (all returned 0)
+
+## Risks (materialized)
+- Cache metrics not surfaced by API despite correct implementation — this materialized
+- Tested with explicit cache_control, beta header, and varying prompt sizes — all returned 0
+- Possible cause: account-level configuration, or metrics folded into transparent server-side caching
+
 ## Deviations from Plan
 - Cache metrics returned 0 for all requests despite system prompt exceeding 2048 token minimum
 - Tested with explicit `cache_control`, beta header (`prompt-caching-2024-07-31`), and varying prompt sizes (2k–3k tokens)
