@@ -1,6 +1,6 @@
 # Phase 60 — Prompt Caching Efficiency Demo
 
-**Version:** 1.1 | **Tier:** Standard | **Date:** 2026-03-26
+**Version:** 1.2 | **Tier:** Standard | **Date:** 2026-03-26
 
 ## Goal
 Demonstrate prompt caching by sending a large shared system prompt across multiple requests and measuring cache hit rates via the `usage` response field.
